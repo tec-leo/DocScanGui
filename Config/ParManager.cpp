@@ -9,7 +9,7 @@
  |
  |
  |  Developer : Oskar Leirich                Creation date : 20.Apr.2025
- |  Modified  : Oskar Leirich                Last changes  : 18.Nov.2026
+ |  Modified  : Oskar Leirich                Last changes  : 04.Dec.2026
  |
  |
  |  This unit contains the following global functions :
@@ -457,8 +457,7 @@ void ParManager::onLoadMRU ( QString parName )
     return;
   }
 
-  fileName = parName;
-  parFile->setFileName (parName);
+  setFileName (parName);   // creates and updates also parFile
 
   load ();
 
@@ -492,7 +491,7 @@ bool ParManager::onLoadConfig ()
 
   if ( fileName.compare ( tmpName, Qt::CaseInsensitive ) != 0 )
   {
-    setFileName (fileName);   // creates and updates also parFile
+    setFileName (tmpName);   // creates and updates also parFile
   }
 
   load ();   // load base parameter classes
