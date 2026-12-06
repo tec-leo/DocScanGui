@@ -31,8 +31,8 @@ typedef QList < IconButton * > L_IconButton;
  |
  |  Description :
  |
- |   This class is a  push button widget which draws an  icon at the left
- |   side and a text which is centered within the button.
+ |   This class  is a  push button  widget which  contains and  shows two
+ |   different icons depending on the 'checked' state of the button.
  |
  +-------------------------------------------------------------------------*/
 
@@ -48,6 +48,7 @@ class IconButton : public QPushButton
     void    setIcon         ( const QIcon & icon );
     void    setText         ( const QString & text );
     QString text            () const;
+    void    set             ( QString prop, QString value );
 
     QSize   sizeHint        () const;
     QSize   minimumSizeHint () const;
@@ -60,9 +61,15 @@ class IconButton : public QPushButton
     bool    hitButton       ( const QPoint & pos ) const;
 
   protected:
-    QIcon * icon;
-    QString name;
+    QIcon   * btnIcon;
+    QString btnName;
+    QString align;
+    bool    btnState;
     bool    toggleAlways;
+    int     margin;
+    int     sizeH;
+    int     sizeW;
+
 
 };
 

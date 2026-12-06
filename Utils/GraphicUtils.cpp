@@ -9,7 +9,7 @@
  |   more.
  |
  |  Developer : Oskar Leirich                Creation date : 22.Jul.2025
- |  Modified  : Oskar Leirich                Last changes  : 20.Nov.2026
+ |  Modified  : Oskar Leirich                Last changes  : 28.Nov.2026
  |
  |  This unit contains following member functions :
  |   of GraphicUtils :
@@ -138,7 +138,7 @@ bool GraphicUtils::clipTestLiangBrasky ( const float & p, const float & q,
     if ( t > t1 )
       return false;
 
-    t0 = max ( t0, t );
+    t0 = qMax ( t0, t );
   }
   else
   {
@@ -149,7 +149,7 @@ bool GraphicUtils::clipTestLiangBrasky ( const float & p, const float & q,
       if ( t < t0 )
         return false;
 
-      t0 = min ( t1, t );
+      t0 = qMin ( t1, t );
     }
     else
     {
