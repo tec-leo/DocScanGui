@@ -11,7 +11,7 @@
  |
  |
  |  Developer : Oskar Leirich                Creation date : 25.Nov.2024
- |  Modified  : Oskar Leirich                Last changes  : 18.Jun.2026
+ |  Modified  : Oskar Leirich                Last changes  : 11.Dec.2026
  |
  |
  |  This class contains following member functions :
@@ -291,7 +291,7 @@ void MainWnd::createSettings ()
       configName = defaultIni;
   }
 
-  // if file does not exist or control key is pressed open a select dialog
+  // if file does not exist
   if ( not QFile::exists (configName) )
   {
     if ( not fileUtils.createFile (configName) )    // create if possible
@@ -351,7 +351,8 @@ void MainWnd::createToolBar ()
 void MainWnd::createStatusBar ()
 {
 
-  status     = statusBar ();
+  statusBar  = new QStatusBar (this);
+  setStatusBar (statusBar);
 
   imageInfo  = new QLabel ();
   txtInfoMsg = new QLabel ();
@@ -370,12 +371,12 @@ void MainWnd::createStatusBar ()
   txtInfoMsg->setMinimumWidth (200);
   txtInfoMsg->setAlignment ( Qt::AlignCenter);
 
-  status->addWidget          ( statusMsg,  0 );
-  status->addPermanentWidget ( imageInfo,  0 );
-  status->addPermanentWidget ( txtInfoMsg, 0 );
-  status->addPermanentWidget ( configMsg,  0 );
+  statusBar->addWidget          ( statusMsg,  0 );
+  statusBar->addPermanentWidget ( imageInfo,  0 );
+  statusBar->addPermanentWidget ( txtInfoMsg, 0 );
+  statusBar->addPermanentWidget ( configMsg,  0 );
 
-  status->showMessage ( "Ready", 3000 );
+  statusBar->showMessage ( "Ready", 3000 );
 
 }               /*-----  createStatusBar  -----*/
 
@@ -432,10 +433,6 @@ void MainWnd::loadConfig ()
 
   toGui ();
 
-  configName = parMan->getFileName ();
-
-  regFile->setValue ( "Config", configName );
-
 }               /*-----  loadConfig  -----*/
 
 
@@ -456,7 +453,7 @@ void MainWnd::saveConfig ()
 
   configName = parMan->getFileName ();
 
-  regFile->setValue ( "Config", configName );
+  regFile->setValue ( "LastConfig", configName );
 
 }               /*-----  saveConfig  -----*/
 
@@ -837,6 +834,7 @@ void MainWnd::showMessageBox ( QString title, QString msg, int sec )
 
 }               /*-----  showMessageBox  -----*/
 
+
 /*-------------------------------------------------------------------------
  |
  |  Member function :  timerEvent  of  MainWnd
@@ -920,7 +918,7 @@ void MainWnd::updateStatusBar ( QString topic, QString msg )
   if ( topic == "Config" )
     configMsg->setText (msg);
 
-  status->update ();
+  statusBar->update ();
 
 }               /*-----  updateStatusBar  -----*/
 

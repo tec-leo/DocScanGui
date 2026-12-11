@@ -100,7 +100,7 @@ class MainWnd : public QMainWindow
 
     QCursor       * cursor;
 
-    QStatusBar    * status;
+    QStatusBar    * statusBar;
     QLabel        * statusMsg;
     QLabel        * imageInfo;
     QLabel        * configMsg;

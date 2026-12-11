@@ -8,7 +8,7 @@
  |   functions to 'edit' an image, this means rotating, cropping etc.
  |
  |  Developer : Oskar Leirich                Creation date : 26.Apr.2026
- |  Modified  : Oskar Leirich                Last changes  : 10.Sep.2026
+ |  Modified  : Oskar Leirich                Last changes  : 11.Dec.2026
  |
  |
  |  This unit contains following member functions :
@@ -323,6 +323,7 @@ QString ImageEdit::getCropRect ()
   float    margin;
 
   rect = imageScene->getRect ();
+  rect = rect.normalized ();
 
   margins.clear ();
 
@@ -747,7 +748,7 @@ void ImageEdit::onRotate ()
   if ( appConfig->autoDetect )
   {
     // OpenCV counts angle clockwise, change to counter-clockwise
-    angle = - imageTools.detectAngle ( * image );
+    angle = imageTools.detectAngle ( * image );
 
     text.setNum ( angle, 'g', 3 );
     mainWnd->updateStatusBar ( "Info", "Angle: "  + text + " deg" );

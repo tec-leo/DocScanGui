@@ -34,7 +34,7 @@ class  ParFile;
 class ParBase
 {
 
-  friend class ParMan;
+  friend class ParManager;
 
   public:
     ParBase  ();

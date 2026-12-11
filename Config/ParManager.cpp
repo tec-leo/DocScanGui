@@ -520,7 +520,7 @@ void ParManager::onSaveConfig ()
 
   save ();
 
-  mainWnd->statusBar ()->showMessage ( "Configuration file saved !", 5000 );
+  mainWnd->updateStatusBar ( "Status", "Configuration file saved !" );
 
 }               /*-----  onSaveConfig  -----*/
 
@@ -546,7 +546,6 @@ void ParManager::onSaveConfigAs ()
                                            "Select configuration file",
                                            parName,
                                            "Config (*.ini);;All files (*.*)" );
-
   if ( not parName.isEmpty () )
   {
     fileName = parName;
@@ -559,8 +558,7 @@ void ParManager::onSaveConfigAs ()
     save ();
 
     msg = "Config file saved as : " + fileName;
-    mainWnd->statusBar ()->showMessage ( msg, 5000 );
-    mainWnd->updateStatusBar ( "Config", fileName );
+    mainWnd->updateStatusBar ( "Status", msg );
   }
 
 }                   /*-----  onSaveConfigAs  -----*/

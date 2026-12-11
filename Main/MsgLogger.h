@@ -54,7 +54,7 @@ class MsgLogger
     QString  getFileName    ();
     void     setFileName    ( QString name );
 
-    int      getCirticalCnt ()    { return criticals.count (); }
+    int      getCriticalCnt ()    { return criticals.count (); }
     int      getErrorsCnt   ()    { return errors.count ();    }
     int      getInfoCnt     ()    { return infos.count ();     }
     int      getWarningsCnt ()    { return warnings.count ();  }

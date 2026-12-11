@@ -25,6 +25,10 @@
   #pragma warning ( disable : 4828 )
 #endif
 
+/*---------------------------------------------*/
+/*   D E F I N E  -  D e c l a r a t i o n s   */
+/*---------------------------------------------*/
+
 #define  AppIcons   "DocScanGui"
 #define  versionStr "V 1.0.0"
 
