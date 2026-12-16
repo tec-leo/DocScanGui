@@ -30,12 +30,12 @@
 /*---------------------------------------------*/
 
 #define  AppIcons   "DocScanGui"
-#define  versionStr "V 1.0.0"
+#define  versionStr "V 1.0.1"
 
 #ifdef _DEBUG
-#define  buildStr   "Debug Nov. 2026"
+#define  buildStr   "Debug Dec. 2026"
 #else
-#define  buildStr   "Release Nov. 2026"
+#define  buildStr   "Release Dec. 2026"
 #endif
 
 #ifdef _DEBUG
